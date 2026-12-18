@@ -1,0 +1,1 @@
+{"description":"AURIC COURT — Duel of the Four Seals: an original lane-duel card game for the desktop browser.","name":"auric-court-card-duel","private":true,"scripts":{"hand-in":"node main.ts","test":"node tests/engine.test.mjs"},"type":"module","version":"1.0.0"}
