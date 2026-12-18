@@ -40,7 +40,7 @@ function sealMark(suit, cx, cy, r, color) {
 
 function silhouette(art, rng, dark) {
   // Varied foreground silhouettes keyed by the card's art word.
-  const kind = hashOf(art) % 6;
+  const kind = hashOf(art) % 10;
   const base = 96;
   if (kind === 0) { // spires / towers
     let s = '';
@@ -64,9 +64,31 @@ function silhouette(art, rng, dark) {
     for (let i = 0; i < 7; i++) s += `<circle cx="${44 + rng() * 58}" cy="${26 + rng() * 30}" r="${7 + rng() * 8}" fill="${dark}" opacity="0.85"/>`;
     return s;
   }
-  // crown / relic pedestal
-  return `<path d="M40 ${base - 18} L48 ${base - 52} L64 ${base - 30} L72 ${base - 60} L80 ${base - 30} L96 ${base - 52} L104 ${base - 18} Z" fill="${dark}"/>
-    <rect x="34" y="${base - 14}" width="76" height="10" rx="3" fill="${dark}"/>`;
+  if (kind === 5) { // crown / relic pedestal
+    return `<path d="M40 ${base - 18} L48 ${base - 52} L64 ${base - 30} L72 ${base - 60} L80 ${base - 30} L96 ${base - 52} L104 ${base - 18} Z" fill="${dark}"/>
+      <rect x="34" y="${base - 14}" width="76" height="10" rx="3" fill="${dark}"/>`;
+  }
+  if (kind === 6) { // harbour ship
+    return `<path d="M28 ${base - 12} L116 ${base - 12} L102 ${base} L42 ${base} Z" fill="${dark}"/>
+      <rect x="69" y="${base - 62}" width="5" height="52" fill="${dark}"/>
+      <path d="M74 ${base - 62} L104 ${base - 24} L74 ${base - 24} Z" fill="${dark}" opacity="0.85"/>
+      <path d="M69 ${base - 56} L44 ${base - 26} L69 ${base - 26} Z" fill="${dark}" opacity="0.7"/>`;
+  }
+  if (kind === 7) { // serpent
+    return `<path d="M14 ${base - 8} Q44 ${base - 46} 72 ${base - 16} Q96 ${base + 2} 112 ${base - 34} L126 ${base - 52} L132 ${base - 30} Q104 ${base + 4} 70 ${base - 2} Q38 ${base - 22} 14 ${base - 8} Z" fill="${dark}"/>
+      <circle cx="122" cy="${base - 42}" r="3" fill="#fff"/>`;
+  }
+  if (kind === 8) { // court gate / arch
+    return `<path d="M30 ${base} L30 ${base - 44} Q72 ${base - 78} 114 ${base - 44} L114 ${base} L96 ${base} L96 ${base - 40} Q72 ${base - 58} 48 ${base - 40} L48 ${base} Z" fill="${dark}"/>
+      <circle cx="72" cy="${base - 52}" r="6" fill="${dark}"/>`;
+  }
+  // great bloom
+  let petals = '';
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    petals += `<ellipse cx="${72 + Math.cos(a) * 22}" cy="${46 + Math.sin(a) * 18}" rx="13" ry="8" fill="${dark}" opacity="0.85" transform="rotate(${a * 57.3} ${72 + Math.cos(a) * 22} ${46 + Math.sin(a) * 18})"/>`;
+  }
+  return `${petals}<circle cx="72" cy="46" r="10" fill="${dark}"/><path d="M72 ${base} Q68 72 72 56" stroke="${dark}" stroke-width="6" fill="none"/>`;
 }
 
 export function cardArtSvg(card, w = 144, h = 96) {
@@ -78,12 +100,27 @@ export function cardArtSvg(card, w = 144, h = 96) {
     sparkles += `<circle cx="${(rng() * w).toFixed(1)}" cy="${(rng() * h * 0.75).toFixed(1)}" r="${(0.8 + rng() * 1.8).toFixed(1)}" fill="#ffffff" opacity="${(0.35 + rng() * 0.6).toFixed(2)}"/>`;
   }
   const gid = `g${hashOf(card.id).toString(36)}`;
+  // Rarity dressing: Epic gets a halo ring, Legendary gets sunburst rays + double ring.
+  let dressing = '';
+  if (card.rarity === 'Epic' || card.rarity === 'Legendary') {
+    dressing += `<circle cx="${w / 2}" cy="${h * 0.4}" r="27" fill="none" stroke="${suit.glow}" stroke-width="2.5" opacity="0.85"/>`;
+  }
+  if (card.rarity === 'Legendary') {
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      dressing += `<line x1="${w / 2 + Math.cos(a) * 30}" y1="${h * 0.4 + Math.sin(a) * 30}" x2="${w / 2 + Math.cos(a) * 52}" y2="${h * 0.4 + Math.sin(a) * 52}" stroke="#ffe9a8" stroke-width="3" opacity="0.75" stroke-linecap="round"/>`;
+    }
+    dressing += `<circle cx="${w / 2}" cy="${h * 0.4}" r="33" fill="none" stroke="#ffe9a8" stroke-width="2" opacity="0.8"/>`;
+  }
+  if (card.type === 'Relic') {
+    dressing += `<rect x="${w / 2 - 30}" y="${h - 20}" width="60" height="7" rx="3" fill="rgba(255,233,168,0.85)"/>`;
+  }
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="${sky[0]}"/><stop offset="0.55" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/>
     </linearGradient></defs>
     <rect width="${w}" height="${h}" fill="url(#${gid})"/>
-    ${sparkles}
+    ${sparkles}${dressing}
     ${sealMark(card.suit, w / 2, h * 0.4, 17, suit.glow)}
     ${silhouette(card.art, rng, 'rgba(12,8,28,0.82)')}
     <rect y="${h - 8}" width="${w}" height="8" fill="rgba(0,0,0,0.35)"/>
@@ -100,7 +137,11 @@ export function portraitSvg(rival, size = 64) {
       <stop offset="0" stop-color="${suit.color}"/><stop offset="1" stop-color="${suit.deep}"/>
     </radialGradient></defs>
     <rect width="100" height="100" fill="url(#p${rival.id})"/>${sparkles}
-    ${sealMark(rival.suit, 50, 30, 13, suit.glow)}
+    ${sealMark(rival.suit, 50, 26, 12, suit.glow)}
+    ${['<path d="M36 48 L40 34 L47 44 L50 32 L53 44 L60 34 L64 48 Z" fill="#ffd76a"/>',
+       '<path d="M38 50 Q30 34 22 32 Q34 44 40 44 Z M62 50 Q70 34 78 32 Q66 44 60 44 Z" fill="rgba(10,6,24,0.95)"/>',
+       '<path d="M34 58 Q34 36 50 36 Q66 36 66 58 L60 58 Q60 44 50 44 Q40 44 40 58 Z" fill="rgba(10,6,24,0.95)"/>',
+       '<ellipse cx="50" cy="44" rx="24" ry="6" fill="rgba(10,6,24,0.95)"/><rect x="40" y="30" width="20" height="14" rx="3" fill="rgba(10,6,24,0.95)"/>'][hashOf(rival.id) % 4]}
     <circle cx="50" cy="58" r="15" fill="rgba(10,6,24,0.9)"/>
     <path d="M22 100 Q50 68 78 100 Z" fill="rgba(10,6,24,0.9)"/>
     <circle cx="44" cy="56" r="2.4" fill="${suit.glow}"/><circle cx="56" cy="56" r="2.4" fill="${suit.glow}"/>

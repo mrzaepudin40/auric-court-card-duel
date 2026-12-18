@@ -250,3 +250,66 @@ body.shot * { animation: none !important; transition: none !important; }
   font-size: 52px; font-weight: 900; letter-spacing: .08em; color: #ffe9a8; text-shadow: 0 4px 0 rgba(90,40,0,.9), 0 14px 34px rgba(0,0,0,.7);
   animation: banner-pop 1.2s ease-out forwards; }
 @keyframes banner-pop { 0%{opacity:0; transform:translate(-50%,-50%) scale(.7)} 22%{opacity:1; transform:translate(-50%,-50%) scale(1.06)} 78%{opacity:1} 100%{opacity:0; transform:translate(-50%,-58%) scale(1)} }
+
+/* ---------- v2: scale banner, 8 rivals, 4 modes, rarity frames ---------- */
+.scale-banner { margin-top: 10px; padding: 9px 18px; border-radius: 999px; white-space: nowrap;
+  background: linear-gradient(90deg,#8a4b00,#ffb52e 30%,#ffe9a8 50%,#ffb52e 70%,#8a4b00);
+  color: #2a1500; font-size: 21px; font-weight: 900; letter-spacing: .04em;
+  border: 2.5px solid #fff3c4; box-shadow: 0 8px 26px rgba(255,181,46,.45); }
+.title-screen { padding: 20px 34px 14px; grid-template-columns: 612px 1fr; gap: 22px; }
+.game-logo { font-size: 74px; }
+.title-tagline { font-size: 15.5px; margin-top: 8px; }
+.hero-fan { margin-top: 14px; transform: scale(.94); transform-origin: top center; }
+.title-right { gap: 8px; }
+.title-right .panel { padding: 10px 12px; }
+.title-right .panel h3 { margin-bottom: 6px; font-size: 13.5px; }
+.rival-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+.rival-row { padding: 4px 6px; gap: 8px; }
+.rival-row .rname { font-size: 14.5px; }
+.rival-row .rtitle { font-size: 10.5px; line-height: 1.15; }
+.rival-row .rtrait { font-size: 10.5px; color: #ffd76a; font-weight: 800; line-height: 1.15; }
+.rival-row .rmeta { font-size: 11px; }
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.mode-btn { text-align: left; padding: 7px 10px; border-radius: 11px; border: 2px solid #5a4a8a;
+  background: rgba(30,18,60,.85); color: #e6e0ff; }
+.mode-btn b { display: block; font-size: 15.5px; }
+.mode-btn span { display: block; font-size: 11px; line-height: 1.25; color: #cdbfe8; font-weight: 700; }
+.mode-btn.chosen { border-color: #ffb52e; background: rgba(255,181,46,.18); box-shadow: 0 0 14px rgba(255,181,46,.35); }
+.mode-line { margin-top: 5px; font-weight: 900; color: #ffe9a8; font-size: 13.5px; letter-spacing: .03em; }
+.card .rarity { text-align: center; font-size: 9.5px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.rarity-common { color: #6b5a3e; } .rarity-rare { color: #1c5f9e; }
+.rarity-epic { color: #6a2fb8; } .rarity-legendary { color: #b85c00; }
+.board-card .rarity { display: none; }
+.card.frame-rare { border-color: #3f7fbf; box-shadow: 0 10px 22px rgba(0,0,0,.55), 0 0 0 2px rgba(120,190,255,.55); }
+.card.frame-epic { border-color: #7a3fd1; box-shadow: 0 10px 22px rgba(0,0,0,.55), 0 0 16px rgba(157,92,255,.65); }
+.card.frame-legendary { border-color: #ffb52e; box-shadow: 0 10px 24px rgba(0,0,0,.6), 0 0 22px rgba(255,181,46,.85), inset 0 0 0 2px #fff3c4; }
+.hand-card .name { font-size: 17px; }
+.codex-head h2 { font-size: 32px; white-space: nowrap; }
+.filter-btn { padding: 7px 13px; font-size: 13.5px; }
+
+/* v2 fit fixes: title must show controls strip, cards must not clip text */
+.title-screen { padding: 14px 30px 10px; }
+.game-logo { font-size: 66px; }
+.game-subtitle { font-size: 21px; }
+.scale-banner { font-size: 19px; padding: 7px 16px; margin-top: 7px; }
+.hero-fan { transform: scale(.86); margin-top: 8px; }
+.rival-row .portrait svg { width: 34px; height: 34px; display: block; }
+.rival-row { padding: 3px 6px; }
+.mode-btn { padding: 5px 9px; } .mode-btn b { font-size: 14.5px; } .mode-btn span { font-size: 10.5px; }
+.diff-btn { padding: 6px 4px; font-size: 14px; }
+.title-actions .btn { padding: 9px 10px; font-size: 17px; }
+.controls-strip { font-size: 13px; }
+.hand-card .art { height: 60px; }
+.hand-card .name { min-height: 30px; margin-top: 3px; }
+.hand-card .text { font-size: 11.5px; margin-top: 2px; }
+.hand-card .kw { margin-top: 2px; }
+.board-card .type { display: none; }
+.board-card .name { min-height: 24px; }
+.mode-line { font-size: 12.5px; white-space: nowrap; }
+.rival-bar .rtitle { white-space: nowrap; }
+.hand-card .kw { position: absolute; bottom: 31px; left: 0; right: 0; z-index: 2; }
+.codex-card .kw { position: absolute; bottom: 26px; left: 0; right: 0; z-index: 2; }
+.codex-card { height: 198px; }
+.codex-card .art { height: 52px; }
+.codex-card .kw { position: static; margin-top: 3px; }
+.codex-card .text { font-size: 10.5px; }

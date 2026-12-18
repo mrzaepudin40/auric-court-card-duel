@@ -18,7 +18,12 @@ export const KEYWORDS = {
   Mend:   'Restores life when played.',
   Rally:  'Your other creatures in the lane grow +1/+1.',
   Hex:    'Weakens an enemy creature by −2 power.',
+  Venom:  'Its blows deal +2 damage to creatures.',
+  Ward:   'Immune to Hex and Freeze.',
+  Surge:  'Gain 1 Aether when played.',
+  Thorns: 'Attackers take 1 damage back.',
 };
+export const KEYWORD_COUNT = Object.keys(KEYWORDS).length;
 
 export const LANES = [
   { id: 'dawn', name: 'DAWN LANE', icon: '🌅' },
